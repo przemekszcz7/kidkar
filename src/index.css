@@ -1,0 +1,981 @@
+/* Custom Industrial Style System for Warsztat Samochodowy Kidkar */
+
+:root {
+  --page: #EDECEA;
+  --surface: #F8F7F5;
+  --dark: #151514;
+  --steel: #252523;
+  --mid: #4A4A47;
+  --rule: #D2D0CC;
+  --accent: #DC2626;
+  --warm-white: #F8F7F5;
+  --text: #1A1A18;
+  --muted: #888884;
+  --dark-rule: rgba(255, 255, 255, 0.07);
+}
+
+/* Base Resets */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  border-radius: 0 !important; /* STRICTLY NO ROUNDED CORNERS ANYWHERE */
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--page);
+  color: var(--text);
+  font-family: 'Barlow', sans-serif;
+  overflow-x: hidden;
+}
+
+body {
+  background-color: var(--page);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scroll reveal initial states */
+.reveal {
+  opacity: 0;
+  transform: translateY(15px);
+  transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Typography styles */
+h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-weight: 400;
+  font-size: clamp(5rem, 13vw, 11rem);
+  letter-spacing: 0.01em;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+h2 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  letter-spacing: -0.01em;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--dark);
+}
+
+h3 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 600;
+  font-size: 1.35rem;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+/* Page structural elements */
+.section-padding {
+  padding: 100px 0;
+}
+
+.container-custom {
+  width: 100%;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Labels format "01 ——" */
+.section-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 600;
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+  display: block;
+  margin-bottom: 12px;
+}
+
+p {
+  font-family: 'Barlow', sans-serif;
+  font-weight: 400;
+  font-size: 1.05rem;
+  line-height: 1.72;
+  color: var(--mid);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+/* Sticky Navigation */
+.sticky-nav {
+  position: -webkit-sticky;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background-color: var(--dark);
+  border-bottom: 1px solid var(--dark-rule);
+  padding: 14px 0;
+  width: 100%;
+}
+
+.nav-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-logo {
+  width: 34px;
+  height: 34px;
+  object-fit: cover;
+  border: 1px solid var(--accent);
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-weight: 400;
+  font-size: 1.8rem;
+  letter-spacing: 0.04em;
+  color: var(--warm-white);
+  line-height: 1;
+}
+
+.brand-sub {
+  font-family: 'Barlow', sans-serif;
+  font-weight: 300;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.nav-link {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 500;
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.nav-link:hover, .nav-link.active {
+  color: var(--warm-white);
+}
+
+.nav-phone {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-phone:hover {
+  color: var(--warm-white);
+}
+
+/* Mobile Nav Toggle Button */
+.mobile-nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--warm-white);
+  font-size: 1.8rem;
+  cursor: pointer;
+  padding: 4px;
+}
+
+/* Mobile Fullscreen Menu */
+.mobile-menu-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: var(--dark);
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 32px;
+  padding: 40px;
+  transform: translateX(100%);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mobile-menu-overlay.open {
+  transform: translateX(0);
+}
+
+.mobile-menu-close {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  background: none;
+  border: none;
+  color: var(--warm-white);
+  font-size: 2rem;
+  cursor: pointer;
+}
+
+.mobile-menu-links {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.mobile-menu-link {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 3rem;
+  letter-spacing: 0.02em;
+  color: var(--warm-white);
+  transition: color 0.15s ease;
+}
+
+.mobile-menu-link:hover {
+  color: var(--accent);
+}
+
+/* Hero Section */
+.hero-section {
+  position: relative;
+  background-color: var(--dark);
+  min-height: calc(100vh - 65px);
+  display: flex;
+  align-items: flex-end;
+  /* Grid markings background represent workshop floor layout */
+  background-image: 
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.012) 0px, rgba(255,255,255,0.012) 1px, transparent 1px, transparent 80px), 
+    repeating-linear-gradient(0deg, rgba(255,255,255,0.012) 0px, rgba(255,255,255,0.012) 1px, transparent 1px, transparent 80px);
+  overflow: hidden;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 5;
+  padding: 0 24px max(72px, 10vh) 24px;
+  width: 100%;
+}
+
+.hero-divider {
+  width: 64px;
+  height: 3px;
+  background-color: var(--accent);
+  margin: 20px 0;
+}
+
+.hero-h1-stacked {
+  margin-bottom: 24px;
+}
+
+.hero-h1-stacked h1 {
+  color: var(--warm-white);
+}
+
+.hero-h1-stacked h1:first-child {
+  color: var(--warm-white);
+}
+
+.hero-h1-stacked .accent-line {
+  color: var(--accent);
+}
+
+.hero-sub {
+  color: rgba(255, 255, 255, 0.55);
+  font-weight: 300;
+  max-width: 480px;
+  margin-bottom: 36px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 32px;
+}
+
+.hero-cta {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 600;
+  font-size: 1.15rem;
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hero-cta:hover {
+  color: var(--warm-white);
+}
+
+.hero-secondary-link {
+  font-family: 'Barlow', sans-serif;
+  font-weight: 400;
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.4);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.hero-secondary-link:hover {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* Vertical text top-right */
+.hero-vertical-info {
+  position: absolute;
+  top: 40px;
+  right: 40px;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: 'Barlow', sans-serif;
+  font-weight: 300;
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  color: rgba(255, 255, 255, 0.12);
+  text-transform: uppercase;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Background large letters "KK" (absolutely positioned) */
+.hero-huge-kk {
+  position: absolute;
+  bottom: -40px;
+  right: -20px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(12rem, 32vw, 24rem);
+  line-height: 0.8;
+  color: rgba(255, 255, 255, 0.02);
+  user-select: none;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* About Section */
+.about-section {
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--rule);
+}
+
+.grid-about {
+  display: grid;
+  grid-template-columns: 58% 42%;
+  gap: 80px;
+  align-items: start;
+}
+
+.about-features {
+  margin-top: 48px;
+}
+
+.about-feature-row {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  padding: 18px 0;
+  border-top: 1px solid var(--rule);
+}
+
+.about-feature-row:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+.feature-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 600;
+  font-size: 1.15rem;
+  color: var(--dark);
+  text-transform: uppercase;
+}
+
+.feature-desc {
+  font-family: 'Barlow', sans-serif;
+  font-weight: 400;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+/* Contact Card Sidebar */
+.contact-card {
+  background-color: var(--dark);
+  padding: 40px 36px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.card-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 600;
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.card-phone {
+  display: block;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  color: var(--warm-white);
+  line-height: 1;
+  margin: 12px 0 24px 0;
+}
+
+.card-phone:hover {
+  color: var(--accent);
+}
+
+.card-divider {
+  border: none;
+  border-top: 1px solid var(--dark-rule);
+  margin-bottom: 24px;
+}
+
+.card-address {
+  font-family: 'Barlow', sans-serif;
+  font-size: 0.95rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.card-testimonial {
+  margin-top: 36px;
+  padding-top: 24px;
+  border-top: 1px solid var(--dark-rule);
+}
+
+.testimonial-quote {
+  font-family: 'Barlow', sans-serif;
+  font-size: 0.92rem;
+  font-style: italic;
+  color: rgba(255, 255, 255, 0.6);
+  line-height: 1.6;
+}
+
+.testimonial-author {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 500;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-top: 10px;
+  display: block;
+}
+
+/* Services Section */
+.services-section {
+  background-color: var(--page);
+}
+
+.services-list {
+  margin: 48px 0;
+}
+
+.service-row {
+  display: flex;
+  align-items: center;
+  padding: 26px 0;
+  border-bottom: 1px solid var(--rule);
+  transition: background-color 0.15s ease;
+}
+
+.services-list .service-row:first-child {
+  border-top: 1px solid var(--rule);
+}
+
+.service-row:hover {
+  background-color: #E6E4E1;
+}
+
+.service-number {
+  font-family: 'Bebas Neue', sans-serif;
+  font-weight: 400;
+  font-size: 3.5rem;
+  line-height: 1;
+  color: var(--rule);
+  min-width: 90px;
+  transition: color 0.15s ease;
+}
+
+.service-row:hover .service-number {
+  color: var(--accent);
+}
+
+.service-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 600;
+  font-size: 1.15rem;
+  color: var(--dark);
+  text-transform: uppercase;
+  flex: 1;
+  padding: 0 40px;
+}
+
+.service-description {
+  font-family: 'Barlow', sans-serif;
+  font-style: normal;
+  font-size: 0.95rem;
+  color: var(--muted);
+  max-width: 320px;
+  text-align: right;
+}
+
+/* Heavy Transport Strip info block */
+.bottom-strip {
+  background-color: var(--dark);
+  padding: 28px 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.strip-left {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 1.15rem;
+  font-style: italic;
+  color: var(--warm-white);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.strip-right {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: var(--accent);
+}
+
+.strip-right:hover {
+  color: var(--warm-white);
+}
+
+/* Hours Section */
+.hours-section {
+  background-color: var(--dark);
+}
+
+.hours-section h2 {
+  color: var(--warm-white);
+}
+
+.hours-wrapper {
+  max-width: 520px;
+  margin: 48px auto;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.hours-header {
+  background-color: var(--accent);
+  padding: 16px 28px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: 0.15em;
+  color: var(--dark);
+  text-transform: uppercase;
+  text-align: left;
+}
+
+.hours-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 28px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  transition: background-color 0.2s ease;
+}
+
+.hours-row:last-child {
+  border-bottom: none;
+}
+
+.hours-day {
+  font-family: 'Barlow', sans-serif;
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: var(--warm-white);
+}
+
+.hours-time {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: var(--accent);
+}
+
+/* Active Highlight classes configured dynamically using active JS */
+.hours-row.active-day {
+  background-color: rgba(220, 38, 38, 0.1);
+  border-left: 3px solid var(--accent);
+}
+
+.hours-row.weekend-sat .hours-time {
+  color: #B91C1C; /* Slightly muted Saturday red style */
+}
+
+.hours-row.closed-day {
+  background-color: rgba(0, 0, 0, 0.2);
+}
+
+.hours-row.closed-day .hours-time {
+  font-family: 'Barlow', sans-serif;
+  font-weight: 400;
+  color: var(--mid);
+}
+
+.hours-footer-text {
+  font-family: 'Barlow', sans-serif;
+  font-weight: 300;
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.4);
+  font-style: italic;
+  max-width: 360px;
+  margin: 32px auto 0 auto;
+  text-align: center;
+  line-height: 1.5;
+}
+
+/* Review Section */
+.review-section {
+  background-color: var(--surface);
+  border-top: 1px solid var(--rule);
+}
+
+.review-display {
+  max-width: 640px;
+  margin: 48px auto;
+  text-align: left;
+}
+
+.quote-decor {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 6.5rem;
+  line-height: 0.8;
+  color: var(--rule);
+  user-select: none;
+  margin-bottom: -10px;
+  display: block;
+}
+
+.review-text {
+  font-family: 'Barlow', sans-serif;
+  font-weight: 400;
+  font-size: 1.35rem;
+  font-style: italic;
+  color: var(--dark);
+  line-height: 1.65;
+}
+
+.review-divider {
+  width: 60px;
+  border: none;
+  border-top: 1px solid var(--rule);
+  margin: 24px 0;
+}
+
+.review-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.review-author {
+  font-family: 'Barlow', sans-serif;
+  font-weight: 500;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.review-rating {
+  color: var(--accent);
+  font-family: 'Barlow', sans-serif;
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: 0.05em;
+}
+
+.review-link-wrapper {
+  text-align: center;
+  margin-top: 40px;
+}
+
+.review-external-link {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 500;
+  font-size: 0.9rem;
+  color: var(--mid);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.review-external-link:hover {
+  color: var(--dark);
+}
+
+/* Contact Section */
+.contact-section {
+  background-color: var(--page);
+  border-top: 1px solid var(--rule);
+}
+
+.grid-contact {
+  display: grid;
+  grid-template-columns: 50% 50%;
+  gap: 72px;
+  align-items: start;
+}
+
+.contact-left-desc {
+  margin-bottom: 32px;
+  max-width: 480px;
+}
+
+.contact-rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-item-row {
+  display: flex;
+  flex-direction: column;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.contact-item-row:first-child {
+  border-top: 1px solid var(--rule);
+}
+
+.contact-item-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 500;
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.contact-item-value {
+  font-family: 'Barlow', sans-serif;
+  font-size: 1.05rem;
+  color: var(--mid);
+  line-height: 1.5;
+}
+
+.contact-item-value a.phone-link {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  color: var(--dark);
+  font-size: 1.2rem;
+}
+
+.contact-item-value a.phone-link:hover {
+  color: var(--accent);
+}
+
+.contact-item-value a.accent-links {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.contact-item-value a.accent-links:hover {
+  color: var(--dark);
+}
+
+.contact-item-value a.neutral-links {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 500;
+  color: var(--mid);
+}
+
+.contact-item-value a.neutral-links:hover {
+  color: var(--dark);
+}
+
+/* Responsive Google Maps Container */
+.map-container {
+  border: 2px solid var(--dark);
+  width: 100%;
+  height: 380px;
+}
+
+.map-container iframe {
+  display: block;
+}
+
+/* Footer Section */
+.footer-section {
+  background-color: #0E0E0C;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 28px 0;
+}
+
+.footer-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.footer-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-weight: 400;
+  font-size: 1.40rem;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+
+.footer-details {
+  font-family: 'Barlow', sans-serif;
+  font-weight: 300;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.22);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.footer-copy {
+  font-family: 'Barlow', sans-serif;
+  font-weight: 300;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.15);
+}
+
+/* Responsive Custom Queries */
+@media (max-width: 992px) {
+  .grid-about {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+  
+  .grid-contact {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+}
+
+@media (max-width: 768px) {
+  .section-padding {
+    padding: 64px 0;
+  }
+
+  .nav-links, .nav-phone {
+    display: none;
+  }
+
+  .mobile-nav-toggle {
+    display: block;
+  }
+
+  /* Responsive font scaling for hero */
+  h1 {
+    font-size: clamp(3.5rem, 15vw, 6rem);
+  }
+
+  /* Hide vertical info and backdrop logo on mobile */
+  .hero-vertical-info {
+    display: none;
+  }
+
+  .hero-huge-kk {
+    display: none;
+  }
+
+  /* Stacked Services grid items layout for small screens */
+  .service-row {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 18px 0;
+  }
+
+  .service-number {
+    font-size: 2.2rem;
+    margin-bottom: 4px;
+    min-width: unset;
+  }
+
+  .service-name {
+    padding: 0;
+    margin-bottom: 8px;
+  }
+
+  .service-description {
+    text-align: left;
+    max-width: 100%;
+  }
+
+  /* bottom strip space scaling */
+  .bottom-strip {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 20px 24px;
+  }
+
+  /* Hours overflow container */
+  .hours-wrapper {
+    width: 100%;
+  }
+
+  .hours-row {
+    padding: 12px 20px;
+  }
+
+  /* quote text small scaling */
+  .quote-decor {
+    font-size: 4rem;
+  }
+
+  .review-text {
+    font-size: 1.15rem;
+  }
+
+  /* footer stacks */
+  .footer-container {
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+  }
+}

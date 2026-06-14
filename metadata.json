@@ -1,0 +1,6 @@
+{
+  "name": "Warsztat Samochodowy Kidkar",
+  "description": "Specjalistyczny warsztat naprawy samochodów ciężarowych, naczep i przyczep w Winownie koło Koziegłów.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
